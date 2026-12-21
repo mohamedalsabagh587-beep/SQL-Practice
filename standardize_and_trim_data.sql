@@ -1,18 +1,21 @@
+
 USE world_layoffs;
 
--- Check distinct industries matching Crypto variations
-SELECT DISTINCT industry 
-FROM layoffs_staging5 
-WHERE industry LIKE 'Crypto%';
+-- 1. Trim whitespace on company names first
+SELECT DISTINCT company, TRIM(company) AS trimmed_company
+FROM layoffs_staging5;
 
--- Update industry variations to a standardized name
-UPDATE layoffs_staging5 
-SET industry = 'Crypto' 
-WHERE industry LIKE 'Crypto%';
+UPDATE layoffs_staging5
+SET company = TRIM(company)
+WHERE company <> TRIM(company);
 
--- Trim whitespace from company names
-SELECT DISTINCT company, TRIM(company) 
-FROM layoffs_staging2;
+-- 2. Inspect and standardize 'Crypto' industry variants
+SELECT DISTINCT industry
+FROM layoffs_staging5
+WHERE industry LIKE 'Crypto%'
+ORDER BY 1;
 
-UPDATE layoffs_staging2 
-SET company = TRIM(company);
+UPDATE layoffs_staging5
+SET industry = 'Crypto'
+WHERE industry LIKE 'Crypto%'
+  AND industry <> 'Crypto';
