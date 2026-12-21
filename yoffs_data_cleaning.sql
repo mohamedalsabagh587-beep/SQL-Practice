@@ -5,7 +5,7 @@ use world_layoffs;
 SELECT * 
 FROM world_layoffs.layoffs_staging5;
 
-with dupacate_cte as
+with duplicate_cte as
 (
 select *, 
 row_number() 
@@ -15,7 +15,7 @@ over( partition by company, location, industry,
 from layoffs_staging5
 )
 select *
-from dupacate_cte 
+from duplicate_cte
 where row_num > 1;
 
 select distinct company, trim(company) 
